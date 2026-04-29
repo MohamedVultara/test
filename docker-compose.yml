@@ -1,7 +1,7 @@
 services:
   mongo:
     image: mongo:7
-    container_name: wesal-mongo
+    container_name: wasla-mongo
     restart: unless-stopped
     ports:
       - "27017:27017"
@@ -15,7 +15,7 @@ services:
 
   app:
     build: .
-    container_name: wesal-app
+    container_name: wasla-app
     restart: unless-stopped
     ports:
       - "3000:3000"

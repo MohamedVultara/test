@@ -27,7 +27,7 @@ if (process.env.NODE_ENV === 'development') {
   clientPromise = client.connect();
 }
 
-const dbName = process.env.MONGODB_DB || 'wesal';
+const dbName = process.env.MONGODB_DB || 'wasla';
 
 export async function getDb() {
   const client = await clientPromise;

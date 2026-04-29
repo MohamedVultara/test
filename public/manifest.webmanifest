@@ -1,10 +1,10 @@
 {
-  "name": "Wesal",
-  "short_name": "Wesal",
+  "name": "Wasla — Egypt's Factory Marketplace",
+  "short_name": "Wasla",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fbf6f0",
-  "theme_color": "#1a5c52",
+  "background_color": "#F8F6F1",
+  "theme_color": "#1C3829",
   "icons": [
     { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }

@@ -1,7 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
-  serverExternalPackages: ["mongodb", "bcryptjs", "jsonwebtoken"],
+  experimental: {
+    serverComponentsExternalPackages: ["mongodb", "bcryptjs", "jsonwebtoken"],
+  },
 };
 
 export default nextConfig;
