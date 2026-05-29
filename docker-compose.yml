@@ -1,29 +1,36 @@
 services:
-  mongo:
-    image: mongo:7
-    container_name: wasla-mongo
-    restart: unless-stopped
-    ports:
-      - "27017:27017"
-    volumes:
-      - mongo_data:/data/db
-    healthcheck:
-      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ ping: 1 }).ok"]
-      interval: 5s
-      timeout: 3s
-      retries: 30
-
   app:
-    build: .
-    container_name: wasla-app
-    restart: unless-stopped
-    ports:
-      - "3000:3000"
+    container_name: wasla
     env_file:
       - .env
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SUPABASE_URL: ${SUPABASE_URL}
+        SUPABASE_KEY: ${SUPABASE_KEY}
+        GOOGLE_MAPS_API_KEY: ${GOOGLE_MAPS_API_KEY}
+    ports:
+      - '4200:80'
     depends_on:
-      mongo:
-        condition: service_healthy
+      - db
+    environment:
+      NODE_ENV: production
+
+  db:
+    env_file:
+      - .env
+    image: postgres:15-alpine
+    container_name: postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-wasla}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-wasla_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-wasla}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - '5432:5432'
 
 volumes:
-  mongo_data:
+  db-data:

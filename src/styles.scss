@@ -1,0 +1,192 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@import url('https://fonts.googleapis.com/css2?family=Zain:wght@300;400;700;800;900&display=swap');
+
+:root {
+  --ws-bg:           #F5F7FA;
+  --ws-bg-card:      #FFFFFF;
+  --ws-bg-input:     rgba(0,0,0,0.04);
+  --ws-bg-hover:     rgba(0,0,0,0.06);
+  --ws-bg-overlay:   #FFFFFF;
+
+  --ws-text:         #1A1A2E;
+  --ws-text-2:       rgba(26,26,46,0.70);
+  --ws-text-3:       rgba(26,26,46,0.42);
+  --ws-text-4:       rgba(26,26,46,0.22);
+
+  --ws-border:       rgba(0,0,0,0.08);
+  --ws-border-card:  rgba(0,0,0,0.05);
+
+  --ws-shadow-sm:    0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --ws-shadow:       0 4px 20px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.05);
+  --ws-shadow-lg:    0 20px 60px rgba(0,0,0,0.12), 0 6px 20px rgba(0,0,0,0.06);
+
+  --ws-accent:       #2563EB;
+  --ws-accent-dim:   rgba(37,99,235,0.10);
+  --ws-accent-text:  #1E40AF;
+
+  --ws-radius-sm:    0.625rem;
+  --ws-radius:       1rem;
+  --ws-radius-lg:    1.25rem;
+  --ws-radius-xl:    1.5rem;
+}
+
+html, body {
+  font-family: 'Geist', 'Zain', -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background-color: var(--ws-bg);
+  color: var(--ws-text);
+  height: 100dvh;
+  margin: 0;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[dir='rtl'] {
+  font-family: 'Zain', sans-serif;
+}
+
+::-webkit-scrollbar        { width: 4px; height: 4px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: var(--ws-border); border-radius: 99px; }
+*                          { scrollbar-width: thin; scrollbar-color: var(--ws-border) transparent; }
+
+.ws-input {
+  background-color: var(--ws-bg-input);
+  border: 1px solid var(--ws-border);
+  color: var(--ws-text);
+  border-radius: var(--ws-radius-sm);
+  padding: 0.75rem 1rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  width: 100%;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  outline: none;
+}
+.ws-input:focus {
+  border-color: var(--ws-accent);
+  box-shadow: 0 0 0 3px var(--ws-accent-dim);
+}
+.ws-input::placeholder { color: var(--ws-text-4); }
+
+.ws-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ws-text-3);
+}
+
+.ws-tap { transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease; }
+.ws-tap:active { transform: scale(0.97); opacity: 0.85; }
+
+.ws-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.6rem;
+  border-radius: 1rem;
+  padding: 0.7rem 1.1rem;
+  font: 600 0.8125rem 'Geist', sans-serif;
+  transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+  cursor: pointer;
+  border: none;
+}
+.ws-btn:active { transform: scale(0.97); }
+
+.ws-btn--primary {
+  background: #2563EB;
+  color: #FFFFFF;
+  box-shadow: 0 2px 12px rgba(37,99,235,0.30);
+}
+.ws-btn--primary:hover { background: #1D4ED8; box-shadow: 0 4px 20px rgba(37,99,235,0.40); }
+
+.ws-btn--subtle {
+  border: 1px solid var(--ws-border-card);
+  background: rgba(0,0,0,0.03);
+  color: var(--ws-text-2);
+}
+.ws-btn--subtle:hover { background: rgba(0,0,0,0.05); }
+
+.ws-btn--danger {
+  border: 1px solid rgba(239,68,68,0.16);
+  background: rgba(239,68,68,0.08);
+  color: #B91C1C;
+}
+
+.ws-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  padding: 0.45rem 0.8rem;
+  font: 500 0.6875rem 'Geist', sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.ws-badge--green  { border: 1px solid rgba(16,185,129,0.20); background: rgba(16,185,129,0.10); color: #065F46; }
+.ws-badge--amber  { border: 1px solid rgba(251,191,36,0.22); background: rgba(251,191,36,0.10); color: #92400E; }
+.ws-badge--blue   { border: 1px solid rgba(96,165,250,0.20); background: rgba(96,165,250,0.10); color: #1D4ED8; }
+.ws-badge--red    { border: 1px solid rgba(248,113,113,0.20); background: rgba(248,113,113,0.10); color: #991B1B; }
+
+.ws-card {
+  background: #FFFFFF;
+  border: 1px solid var(--ws-border-card);
+  box-shadow: var(--ws-shadow);
+  border-radius: var(--ws-radius-lg);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.ws-hero-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(37,99,235,0.12);
+  border-radius: 2rem;
+  padding: 1.5rem;
+  background: linear-gradient(160deg, #FFFFFF 0%, #EFF6FF 100%);
+  box-shadow: 0 8px 32px rgba(37,99,235,0.08), 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.ws-hero-card__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at top left, rgba(37,99,235,0.14), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(255,255,255,0.8), transparent 28%);
+}
+
+.ws-ambient {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(48px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+.ws-ambient--left {
+  top: 0; left: -5rem;
+  width: 15rem; height: 15rem;
+  background: radial-gradient(circle, rgba(37,99,235,0.22) 0%, transparent 72%);
+}
+.ws-ambient--right {
+  top: 1rem; right: -4rem;
+  width: 13rem; height: 13rem;
+  background: radial-gradient(circle, rgba(139,92,246,0.16) 0%, transparent 70%);
+}
+
+@keyframes ws-shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position:  600px 0; }
+}
+.ws-skeleton {
+  border-radius: 0.5rem;
+  background: linear-gradient(90deg, rgba(0,0,0,0.04) 0%, rgba(0,0,0,0.09) 40%, rgba(0,0,0,0.04) 80%);
+  background-size: 600px 100%;
+  animation: ws-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes ws-fade-in { from { opacity:0; } to { opacity:1; } }
+.ws-fade-enter { animation: ws-fade-in 0.20s ease forwards; }

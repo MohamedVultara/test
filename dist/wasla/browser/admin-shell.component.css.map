@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["admin-shell.component.ts"],
+  "sourcesContent": [".safe-bottom { padding-bottom: env(safe-area-inset-bottom); }"],
+  "mappings": ";AAAA,CAAA;AAAe,kBAAA,IAAA;;",
+  "names": []
+}

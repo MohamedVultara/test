@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["wholesaler-shell.component.ts"],
+  "sourcesContent": ["\n      .safe-bottom {\n        padding-bottom: env(safe-area-inset-bottom);\n      }\n    "],
+  "mappings": ";AACM,CAAA;AACE,kBAAA,IAAA;;",
+  "names": []
+}
